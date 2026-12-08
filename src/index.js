@@ -45,7 +45,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 const app = connect();
 const ssl = existsSync("../ssl/key.pem") && existsSync("../ssl/cert.pem");
-const PORT = process.env.PORT || ssl ? 443 : 8080;
+const PORT = process.env.PORT || (ssl ? 443 : 8080);
 const server = ssl ? createHttpsServer({
   key: readFileSync("../ssl/key.pem"),
   cert: readFileSync("../ssl/cert.pem")
@@ -84,4 +84,4 @@ server.on("listening", () => {
   try { console.log(`On Your Network: ${formatURLWithPort(hostname(), addr)}`); } catch (err) {/* Can't find LAN interface */};
 });
 
-server.listen({ port: PORT })
+server.listen({ port: PORT, host: "0.0.0.0" })
